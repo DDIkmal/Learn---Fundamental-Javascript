@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan: BMI Calculator Advance</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css" />
+  </head>
+  <body>
+    <header
+      class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow"
+    >
+      <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#">Alma Dev</a>
+      <button
+        class="navbar-toggler position-absolute d-md-none collapsed"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#sidebarMenu"
+        aria-controls="sidebarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </header>
+
+    <div style="height: calc(100vh - 40px)" class="container-fluid">
+      <div style="height: 100%" class="row">
+        <div
+          id="sidebar-container"
+          class="col-md-3 col-lg-2 d-md-block overflow-auto"
+        ></div>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <h1 class="h2 pt-3 pb-2 mb-3 border-bottom">
+            BMI Calculator Advance
+          </h1>
+
+          <div class="d-flex flex-column gap-2 p-3">
+            <!-- Soal -->
+            <div class="container">
+              <p>
+                <strong>Tulis code di snippet browser</strong>
+                <br />
+                Sebelumnya, kamu sudah membuat function yang menghitung BMI.
+                Pada tugas kali ini,
+                <br />
+                kamu akan diminta untuk menjelaskan hasil dari BMI tersebut.
+                <br />
+                Tuliskan BMI function yang hasilnya menampilkan (return) pesan
+                tergantung nilai dari BMI
+              </p>
+              <p class="m-0">
+                BMI <strong> < 18.5</strong> tampilkan "Your BMI is {nilai_bmi},
+                so you are underweight
+              </p>
+              <p class="m-0">
+                BMI <strong>18.5 - 24.9</strong> tampilkan "Your BMI is
+                {nilai_bmi}, so you have nomal weight
+              </p>
+              <p class="m-0">
+                BMI <strong> > 24.9</strong> tampilkan "Your BMI is {nilai_bmi},
+                so you are overweight
+              </p>
+              <p>
+                Gunakan <strong>return</strong> pada function. jangan gunakan
+                <strong>alert, prompt, atau console.log</strong>
+              </p>
+              <img src="assets/snippet.png" alt="snippet" width="800" />
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        loadExercise(`
+//Tulis code di bawah sini
+
+
+
+`);
+      });
+    </script>
+
+    <!-- Bootstrap JS (Opsional) -->
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Load sidebar content
+      fetch("../sidebar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("sidebar-container").innerHTML = data;
+        })
+        .catch((error) => console.error("Error loading sidebar:", error));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan: Dice</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css" />
+  </head>
+  <body>
+    <header
+      class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow"
+    >
+      <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#">Alma Dev</a>
+      <button
+        class="navbar-toggler position-absolute d-md-none collapsed"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#sidebarMenu"
+        aria-controls="sidebarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </header>
+
+    <div style="height: calc(100vh - 40px)" class="container-fluid">
+      <div style="height: 100%" class="row">
+        <div
+          id="sidebar-container"
+          class="col-md-3 col-lg-2 d-md-block overflow-auto"
+        ></div>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <h1 class="h2 pt-3 pb-2 mb-3 border-bottom">Dice</h1>
+
+          <div class="d-flex flex-column gap-2 p-3">
+            <!-- Soal -->
+            <div class="container d-flex gap-2">
+              <p>
+                Gunakan Math.random() dan Math.floor() untuk menampilkan gambar
+                dadu sesuai dengan angka yang dihasilkan,
+                <br />
+                Gunakan file gambar sesuai dengan struktur folder yang
+                disediakan
+                <br />
+                <strong>Jangan merubah kode yang sudah ada,</strong>
+              </p>
+              <img src="assets/dice.png" alt="bmi" height="150" />
+            </div>
+
+            <div class="row" style="height: 100%">
+              <div class="d-flex flex-column gap-1 col-6">
+                <h3 class="h5">Editor</h3>
+                <textarea
+                  id="code"
+                  placeholder="Masukkan kode JavaScript di sini..."
+                  class="form-control border border-primary shadow"
+                  rows="15"
+                >
+function getNumber() {
+  //tuliskan code di bawah sini
+
+
+  
+
+  // jangan dirubah
+  console.log(number)
+  const outputElement = document.getElementById("output");
+  outputElement.innerHTML = `<img src='${imgFile}' alt='Dice ${number}' style='width: 50px; height: auto;'>`;
+}
+
+getNumber();
+                </textarea>
+                <div class="text-end">
+                  <button class="btn btn-success" onclick="runCode()">
+                    Jalankan Code
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column gap-1 col-6">
+                <h3 class="h5">Output</h3>
+                <div
+                  id="output"
+                  class="container-fluid form-control border border-success shadow"
+                  style="height: 50%"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      function runCode() {
+        const code = document.getElementById("code").value;
+        try {
+          new Function(code)();
+        } catch (e) {
+          document.getElementById(
+            "output"
+          ).innerHTML = `<span style='color: red;'>Error: ${e.message}</span>`;
+        }
+      }
+    </script>
+
+    <!-- Bootstrap JS (Opsional) -->
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Load sidebar content
+      fetch("../sidebar.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("sidebar-container").innerHTML = data;
+        })
+        .catch((error) => console.error("Error loading sidebar:", error));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="container">
+        <h1 class="m-0 text-center">Todo List</h1>
+        <p class="m-0 text-center">Implementasi DOM pada project sederhana</p>
+      </div>
+
+      <div class="container my-3">
+        <div class="input-group mb-3 shadow">
+          <input
+            type="text"
+            id="todo-input"
+            class="form-control"
+            placeholder="Add New Task"
+          />
+          <button
+            id="add-btn"
+            class="btn btn-primary"
+            type="button"
+            id="button-addon2"
+          >
+            Button
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul id="todo-list" class="list-group shadow"></ul>
+      </div>
+    </div>
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
